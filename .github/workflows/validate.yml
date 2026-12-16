@@ -1,0 +1,34 @@
+name: Validate Admin Panel
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract and validate inline JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+          if not scripts:
+              raise SystemExit("No inline application script found")
+          Path("/tmp/admin-panel.js").write_text("\n".join(scripts), encoding="utf-8")
+          forbidden = ["۱٬۲۸۴", "۱۸٬۴۵۰٬۰۰۰", "#KN-1024"]
+          if any(value in html for value in forbidden):
+              raise SystemExit("Demo data must not be shown as live data")
+          PY
+          node --check /tmp/admin-panel.js
