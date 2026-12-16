@@ -2,7 +2,7 @@ name: Deploy KianNet Admin Pages
 
 on:
   push:
-    branches: [main, connect-central-api-final]
+    branches: [main]
     paths:
       - "index.html"
       - ".nojekyll"
