@@ -1,29 +1,22 @@
 # KianNet Admin 2.4
 
-Persian RTL admin panel for KianNet VPN.
+پنل مدیریت راست‌چین KianNet با اتصال آزمایشی به API مرکزی.
 
-## Current integration branch
+- ورود مدیر با نشست Bearer امضاشده؛ کلید مدیریت داخل کد مرورگر ذخیره نمی‌شود.
+- دریافت کاربران، خریدها، تنظیمات، پلن‌ها و تبلیغات از API.
+- مدیریت کاربران، سهمیه‌ها، وضعیت و خریدها در محدوده endpointهای موجود.
+- این نسخه در حال حاضر به Worker آزمایشی متصل است، نه سرویس اصلی.
 
-The `connect-central-api` branch contains the in-progress integration with the central Cloudflare Worker API. It uses the admin login endpoint to obtain an 8-hour bearer session; the browser does not hard-code the API secret.
+## انتشار
 
-Connected panel actions:
-- Load live users and quotas from the API.
-- Create a user using a Telegram numeric ID (optional device ID).
-- Block or unblock users.
-- Edit free/purchased daily minutes and subscription expiry.
-- Load purchases and approve or reject pending purchases.
-- Read and update global default free minutes.
-- Read and update app version policy.
-- Read and update ad placement settings.
+پس از ادغام تغییرات به شاخه main، GitHub Actions سایت را در این نشانی منتشر می‌کند:
 
-## Not production-ready yet
+https://kiannet3.github.io/KianNet-Admin-2.4/
 
-This is a review branch, not the production panel. It still needs:
-- A dedicated device enrollment and authentication workflow for the Android app.
-- App access/usage endpoints and end-to-end quota enforcement tests.
-- A configurable plan catalog and complete subscription history UI.
-- Better structured user editing instead of browser prompts.
-- Responsive browser testing and security review.
-- End-to-end verification against a staging D1 database before production rollout.
+## پیش‌نیاز فعال‌سازی
 
-Do not change the minimum supported app version to 2.4.6 until the 2.4.6 APK has been built, released, and verified. Do not merge or deploy the review branch until the remaining integration work is complete.
+روی Worker آزمایشی باید secret با نام ADMIN_API_KEY تنظیم شود. مقدار secret را هرگز در کد، GitHub فایل‌ها یا چت قرار ندهید.
+
+## محدودیت‌ها
+
+اتصال کامل اپلیکیشن اندروید، ثبت و احراز هویت دستگاه، اعمال سمت سرور سهمیه مصرف و اتصال ربات تلگرام هنوز نیازمند تکمیل و آزمون انتهابه‌انتها هستند. این سایت فعلاً پنل آزمایشی است و نباید به‌عنوان سرویس عملیاتی معرفی شود.
