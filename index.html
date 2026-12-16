@@ -25,16 +25,52 @@
 <section class="page" id="ads"><div class="head"><div><h2>مدیریت تبلیغات</h2><p>کنترل جایگاه تبلیغاتی داخل برنامه</p></div><button class="btn primary" id="addAd">＋ تبلیغ جدید</button></div><div class="card"><div class="setting"><div><b>نمایش تبلیغ در صفحه اصلی</b><small>فعال‌سازی جایگاه تبلیغاتی برنامه</small></div><button class="switch on"></button></div><div class="setting"><div><b>تبلیغ نمونه: معرفی سرویس کیان‌نت</b><small>پیش‌نمایش، بدون لینک فعال</small></div><span class="status warn">پیش‌نویس</span></div><div class="setting"><div><b>تبلیغ بین صفحات</b><small>جایگاه آن باید در نسخه برنامه پیاده‌سازی شود</small></div><button class="switch"></button></div></div></section>
 <section class="page" id="controls"><div class="head"><div><h2>کنترل و وضعیت سیستم</h2><p>کلیدهای مدیریتی حساس؛ فعلاً نمایشی و بدون اثر روی سرویس</p></div></div><div class="card"><div class="setting"><div><b>مسدودسازی کل برنامه</b><small>جلوگیری از ورود و اتصال تمام کاربران</small></div><button class="switch"></button></div><div class="setting"><div><b>مسدودسازی کاربران دارای خرید</b><small>کنترل جداگانه دسترسی گروه خریداران</small></div><button class="switch"></button></div><div class="setting"><div><b>حالت تعمیرات</b><small>نمایش پیام تعمیرات به کاربران برنامه</small></div><button class="switch"></button></div></div><div class="card" style="margin-top:13px"><h2 style="font-size:14px;margin:0">وضعیت اتصال سرویس‌ها</h2><div class="setting"><div><b>API مدیریت</b><small>برای اتصال، آدرس و قرارداد API لازم است.</small></div><span class="status warn">متصل نیست</span></div><div class="setting"><div><b>دیتابیس کاربران</b><small>هنوز دیتابیسی متصل نشده است.</small></div><span class="status warn">متصل نیست</span></div><div class="setting"><div><b>ربات تلگرام</b><small>اتصال و تأیید پرداخت در مرحله بعد انجام می‌شود.</small></div><span class="status warn">متصل نیست</span></div></div></section>
 <div class="foot">KianNet Admin 2.4 • نسخه اولیه رابط کاربری — استفاده عملیاتی نیازمند احراز هویت امن، API سمت سرور و دیتابیس است.</div></main></div>
-<div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modalbox"><h3 style="margin:0">افزودن کاربر آزمایشی</h3><label>نام نمایشی</label><input class="field" id="newName" placeholder="مثلاً کاربر جدید"><label>Device ID نمونه</label><input class="field" id="newId" placeholder="DEMO-12345"><div class="modal-actions"><button class="btn ghost" id="cancelModal">انصراف</button><button class="btn primary" id="confirmModal">افزودن آزمایشی</button></div></div></div>
+<div class="modal show" id="loginModal"><div class="modalbox"><h3 style="margin:0">ورود امن به پنل</h3><p class="sub">برای دریافت نشست مدیریتی، کلید مدیریت را وارد کنید. کلید در صفحه ذخیره نمی‌شود.</p><label>کلید مدیریت</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="ADMIN_API_KEY"><div class="modal-actions"><button class="btn primary" id="loginButton">ورود و اتصال</button></div><p class="foot" id="loginError"></p></div></div><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modalbox"><h3 style="margin:0">افزودن کاربر آزمایشی</h3><label>نام نمایشی</label><input class="field" id="newName" placeholder="مثلاً کاربر جدید"><label>Device ID نمونه</label><input class="field" id="newId" placeholder="DEMO-12345"><div class="modal-actions"><button class="btn ghost" id="cancelModal">انصراف</button><button class="btn primary" id="confirmModal">افزودن آزمایشی</button></div></div></div>
 <script>
 const titles={dashboard:"داشبورد مدیریت",users:"کاربران و دستگاه‌ها",plans:"اشتراک‌ها و زمان",orders:"خریدها و پرداخت‌ها",ads:"مدیریت تبلیغات",controls:"کنترل و تعمیرات"};
-let users=[{name:"کاربر نمونه ۱",id:"KN-A81F2",free:70,buy:30,used:42,days:24,state:"active"},{name:"کاربر نمونه ۲",id:"KN-B73C9",free:70,buy:100,used:85,days:51,state:"active"},{name:"کاربر نمونه ۳",id:"KN-C21D4",free:70,buy:0,used:70,days:0,state:"active"},{name:"کاربر نمونه ۴",id:"KN-D45E8",free:70,buy:60,used:130,days:12,state:"blocked"}];
-const $=s=>document.querySelector(s);function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
+let users=[];
+const $=s=>document.querySelector(s);function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}const API_BASE="https://kiannet-api-246.kian-shirvani-88.workers.dev";
+let adminToken=null;
+async function api(path,options={}) {
+  const response=await fetch(API_BASE+path,{...options,headers:{"content-type":"application/json","authorization":"Bearer "+adminToken,...(options.headers||{})}});
+  const data=await response.json().catch(()=>({success:false,error:"پاسخ نامعتبر سرور"}));
+  if(!response.ok||data.success===false) throw new Error(data.error||("HTTP "+response.status));
+  return data;
+}
+async function connectPanel() {
+  const password=$("#adminPassword").value;
+  $("#loginError").textContent="در حال اتصال…";
+  try {
+    const response=await fetch(API_BASE+"/admin/auth/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password})});
+    const result=await response.json();
+    if(!response.ok||!result.success) throw new Error("کلید مدیریت صحیح نیست یا دسترسی رد شد.");
+    adminToken=result.token;
+    $("#loginModal").classList.remove("show");
+    document.querySelector(".top .pill").textContent="● متصل به API";
+    document.querySelector(".notice").textContent="اتصال زنده به API مرکزی KianNet برقرار است.";
+    await loadLiveData();
+    toast("اتصال به سرور برقرار شد.");
+  } catch(error) { $("#loginError").textContent=error.message; }
+}
+async function loadLiveData() {
+  const [userData,orderData,settingsData]=await Promise.all([api("/admin/users"),api("/admin/purchases"),api("/admin/settings")]);
+  users=(userData.users||[]).map(u=>({apiId:u.id,name:u.display_name||("کاربر "+u.telegram_id),id:u.device_id||u.telegram_id,free:u.free_daily_minutes||0,buy:u.purchased_daily_minutes||0,used:u.used_today_minutes||0,days:u.subscription_expires_at?Math.max(0,Math.ceil((Date.parse(u.subscription_expires_at)-Date.now())/86400000)):0,state:u.status}));
+  renderUsers();
+  const body=document.querySelector("#orders tbody");
+  body.innerHTML=(orderData.purchases||[]).map(p=>"<tr><td>"+p.id+"</td><td class='id'>"+(p.device_id||p.telegram_id)+"</td><td>"+p.minutes_per_day+" دقیقه</td><td>"+p.duration_days+" روز</td><td>"+p.price_toman.toLocaleString("fa-IR")+" تومان</td><td><span class='status "+(p.status==="paid"?"": "warn")+"'>"+p.status+"</span></td><td>"+(p.status==="pending"?"<button class='mini' data-approve='"+p.id+"'>تأیید</button>":"—")+"</td></tr>").join("");
+  const free=Number(settingsData.settings.default_free_daily_minutes??70);
+  $("#freeMinutes").value=free;
+  document.querySelectorAll(".metric").forEach((el)=>{if(el.parentElement?.textContent.includes("سهمیه رایگان روزانه"))el.textContent=free+" دقیقه";});
+}
+
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("#pageTitle").textContent=titles[id]||"پنل";window.scrollTo(0,0)}
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
 function renderUsers(){const q=$("#userSearch").value.trim().toLowerCase(),f=$("#userFilter").value;const a=users.filter(u=>(f==="all"||u.state===f)&&(u.name+" "+u.id+" "+u.state).toLowerCase().includes(q));$("#usersBody").innerHTML=a.map(u=>"<tr><td>"+u.name+"</td><td class='id'>"+u.id+"</td><td>"+u.free+" دقیقه</td><td>"+u.buy+" دقیقه</td><td>"+u.used+" دقیقه</td><td>"+(u.days?u.days+" روز":"—")+"</td><td><span class='status "+(u.state==="blocked"?"off":"")+"'>"+(u.state==="blocked"?"مسدود":"فعال")+"</span></td><td><button class='mini' data-edit='"+u.id+"'>زمان</button> <button class='mini' data-block='"+u.id+"'>"+(u.state==="blocked"?"رفع مسدودی":"مسدود")+"</button></td></tr>").join("");$("#noUsers").classList.toggle("hidden",a.length>0)}
 $("#userSearch").oninput=renderUsers;$("#userFilter").onchange=renderUsers;$("#usersBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;const u=users.find(x=>x.id===b.dataset.block||x.id===b.dataset.edit);if(!u)return;if(b.dataset.block){u.state=u.state==="blocked"?"active":"blocked";renderUsers();toast("تغییر فقط در پیش‌نمایش ذخیره شد.")}else toast("ویرایش زمان پس از اتصال API فعال می‌شود.")};
 $("#addUser").onclick=()=>{$("#modal").classList.add("show");$("#newName").value="";$("#newId").value=""};$("#cancelModal").onclick=()=>$("#modal").classList.remove("show");$("#confirmModal").onclick=()=>{const name=$("#newName").value.trim(),id=$("#newId").value.trim();if(!name||!id){toast("هر دو فیلد را وارد کن.");return}if(users.some(u=>u.id===id)){toast("شناسه نمونه تکراری است.");return}users.unshift({name,id,free:70,buy:0,used:0,days:0,state:"active"});renderUsers();$("#modal").classList.remove("show");toast("کاربر آزمایشی اضافه شد.")};
-$("#saveFree").onclick=()=>{const n=Number($("#freeMinutes").value);toast(Number.isInteger(n)&&n>=0?"در پیش‌نمایش ثبت شد؛ روی کاربران واقعی اعمال نشده.":"عدد معتبر وارد کن.")};
+$("#saveFree").onclick=async()=>{const n=Number($("#freeMinutes").value);if(!Number.isSafeInteger(n)||n<0){toast("عدد معتبر وارد کن.");return}try{await api("/admin/settings",{method:"PATCH",body:JSON.stringify({default_free_daily_minutes:n})});toast("سهمیه پیش‌فرض ذخیره شد.");}catch(e){toast("خطا: "+e.message)}};
 document.querySelectorAll(".switch").forEach(s=>s.onclick=()=>{s.classList.toggle("on");toast("وضعیت نمایشی تغییر کرد؛ سرور تحت تأثیر نیست.")});$("#addAd").onclick=()=>toast("فرم تبلیغات پس از اتصال API تکمیل می‌شود.");document.querySelectorAll(".demo").forEach(b=>b.onclick=()=>toast("جزئیات سفارش واقعی هنوز متصل نیست."));renderUsers();
+$("#loginButton").onclick=connectPanel;
+$("#adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")connectPanel()});
+document.querySelector("#orders tbody").addEventListener("click",async e=>{const b=e.target.closest("[data-approve]");if(!b)return;try{await api("/admin/purchases/"+b.dataset.approve+"/approve",{method:"POST"});await loadLiveData();toast("خرید تأیید شد.");}catch(err){toast("خطا: "+err.message)}});
 </script></body></html>
