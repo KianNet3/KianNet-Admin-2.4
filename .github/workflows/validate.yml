@@ -1,0 +1,26 @@
+name: Validate Admin Panel
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, connect-central-api-final]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check embedded panel JavaScript
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const html = readFileSync("index.html", "utf8");
+            const match = html.match(/<script>([\s\S]*?)<\/script>/i);
+            if (!match) throw new Error("No inline script found");
+            new Function(match[1]);
+            console.log("Admin panel JavaScript syntax OK");
+          '
