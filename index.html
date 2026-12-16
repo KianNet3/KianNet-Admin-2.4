@@ -68,7 +68,10 @@ async function loadLiveData() {
   $("#latestVersion").value=settingsData.settings.latest_app_version||"2.4.6";
   $("#minimumVersion").value=settingsData.settings.minimum_supported_app_version||"2.4.5";
   $("#updateMessage").value=settingsData.settings.app_update_message||"";
-  $("#downloadUrl").value=settingsData.settings.app_download_url||"";\n  $("#adsHome").checked=!!adsData.ads.home_enabled;\n  $("#adsInterstitial").checked=!!adsData.ads.interstitial_enabled;\n  const firstAd=(adsData.ads.items||[])[0]||{};\n  $("#adTitle").value=firstAd.title||""; $("#adImage").value=firstAd.image_url||""; $("#adTarget").value=firstAd.target_url||"";
+  $("#downloadUrl").value=settingsData.settings.app_download_url||"";
+  $("#adsHome").checked=!!adsData.ads.home_enabled;
+  $("#adsInterstitial").checked=!!adsData.ads.interstitial_enabled;
+  const firstAd=(adsData.ads.items||[])[0]||{};\n  $("#adTitle").value=firstAd.title||""; $("#adImage").value=firstAd.image_url||""; $("#adTarget").value=firstAd.target_url||"";
 }
 
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("#pageTitle").textContent=titles[id]||"پنل";window.scrollTo(0,0)}
