@@ -2,7 +2,7 @@ name: Deploy KianNet Admin Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, connect-central-api-final]
     paths:
       - "index.html"
       - ".nojekyll"
@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
