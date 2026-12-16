@@ -1,29 +1,32 @@
-# KianNet Admin 2.4
+# KianNet Admin 2.4.6
 
-Persian RTL admin panel for KianNet VPN.
+پنل مدیریت راست‌چین KianNet با اتصال به API مرکزی Cloudflare Worker.
 
-## Current integration branch
+## امکانات در شاخه آزمایشی
 
-The `connect-central-api` branch contains the in-progress integration with the central Cloudflare Worker API. It uses the admin login endpoint to obtain an 8-hour bearer session; the browser does not hard-code the API secret.
+- ورود مدیر با کلید API و دریافت نشست امضاشده ۸ ساعته؛ کلید در کد یا مخزن ذخیره نمی‌شود.
+- دریافت کاربران، سهمیه‌ها، خریدها و تنظیمات از API مرکزی.
+- افزودن کاربر، مسدودسازی و رفع مسدودی.
+- ویرایش سهمیه رایگان، سهمیه خریداری‌شده و تاریخ انقضا.
+- تأیید یا رد سفارش‌ها.
+- تنظیم سهمیه پیش‌فرض، سیاست نسخه اپ و تبلیغات.
+- Escape کردن داده‌های API در جدول‌ها برای جلوگیری از Stored XSS.
+- حذف داده‌ها و قیمت‌های نمایشی از داشبورد.
 
-Connected panel actions:
-- Load live users and quotas from the API.
-- Create a user using a Telegram numeric ID (optional device ID).
-- Block or unblock users.
-- Edit free/purchased daily minutes and subscription expiry.
-- Load purchases and approve or reject pending purchases.
-- Read and update global default free minutes.
-- Read and update app version policy.
-- Read and update ad placement settings.
+## انتشار سایت
 
-## Not production-ready yet
+Workflow فایل `.github/workflows/pages.yml` پس از ادغام به `main` سایت را روی GitHub Pages منتشر می‌کند.
 
-This is a review branch, not the production panel. It still needs:
-- A dedicated device enrollment and authentication workflow for the Android app.
-- App access/usage endpoints and end-to-end quota enforcement tests.
-- A configurable plan catalog and complete subscription history UI.
-- Better structured user editing instead of browser prompts.
-- Responsive browser testing and security review.
-- End-to-end verification against a staging D1 database before production rollout.
+آدرس مورد انتظار:
+`https://kiannet3.github.io/KianNet-Admin-2.4/`
 
-Do not change the minimum supported app version to 2.4.6 until the 2.4.6 APK has been built, released, and verified. Do not merge or deploy the review branch until the remaining integration work is complete.
+## محدودیت‌های قبل از بهره‌برداری کامل
+
+- تست مهاجرت D1 و استقرار API متناظر روی Worker.
+- کاتالوگ قابل تنظیم پلن‌های اشتراک و تاریخچه کامل اشتراک.
+- ثبت و احراز هویت دستگاه اندروید و اعمال واقعی سهمیه اتصال.
+- آزمون امنیتی و مرورگر موبایل.
+- ساخت و تست APK نسخه ۲.۴.۶؛ حداقل نسخه مجاز تا آن زمان ۲.۴.۵ می‌ماند.
+- اتصال ربات پس از تکمیل اپلیکیشن.
+
+این شاخه آزمایشی است و تا پایان آزمون یکپارچه، نباید به‌عنوان پنل عملیاتی معرفی شود.
