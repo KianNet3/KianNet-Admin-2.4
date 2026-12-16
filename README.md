@@ -1,29 +1,35 @@
-# KianNet Admin 2.4
+# KianNet Admin 2.4.6
 
-Persian RTL admin panel for KianNet VPN.
+پنل مدیریت راست‌چین KianNet با اتصال به API مرکزی Cloudflare Worker.
 
-## Current integration branch
+## امکانات متصل در شاخه آزمایشی
 
-The `connect-central-api` branch contains the in-progress integration with the central Cloudflare Worker API. It uses the admin login endpoint to obtain an 8-hour bearer session; the browser does not hard-code the API secret.
+- ورود مدیر با کلید API و دریافت نشست امضاشده ۸ ساعته؛ کلید در کد یا مخزن ذخیره نمی‌شود.
+- دریافت فهرست کاربران و سهمیه‌ها از D1.
+- افزودن کاربر با شناسه تلگرام و Device ID اختیاری.
+- مسدودسازی و رفع مسدودی کاربر.
+- ویرایش سهمیه رایگان، سهمیه خریداری‌شده و تاریخ انقضا.
+- نمایش سفارش‌های واقعی و تأیید یا رد سفارش.
+- تنظیم سهمیه پیش‌فرض روزانه و سیاست نسخه اپ.
+- تنظیم جایگاه‌های تبلیغاتی.
+- جلوگیری از تزریق HTML در داده‌های برگشتی API با escape کردن محتوای پویا.
 
-Connected panel actions:
-- Load live users and quotas from the API.
-- Create a user using a Telegram numeric ID (optional device ID).
-- Block or unblock users.
-- Edit free/purchased daily minutes and subscription expiry.
-- Load purchases and approve or reject pending purchases.
-- Read and update global default free minutes.
-- Read and update app version policy.
-- Read and update ad placement settings.
+## میزبانی
 
-## Not production-ready yet
+Workflow فایل `.github/workflows/pages.yml` پس از ادغام به شاخه `main` سایت را با GitHub Pages منتشر می‌کند.
 
-This is a review branch, not the production panel. It still needs:
-- A dedicated device enrollment and authentication workflow for the Android app.
-- App access/usage endpoints and end-to-end quota enforcement tests.
-- A configurable plan catalog and complete subscription history UI.
-- Better structured user editing instead of browser prompts.
-- Responsive browser testing and security review.
-- End-to-end verification against a staging D1 database before production rollout.
+آدرس مورد انتظار:
+`https://kiannet3.github.io/KianNet-Admin-2.4/`
 
-Do not change the minimum supported app version to 2.4.6 until the 2.4.6 APK has been built, released, and verified. Do not merge or deploy the review branch until the remaining integration work is complete.
+## وضعیت انتشار
+
+این شاخه هنوز آزمایشی است. تا زمان تأیید مهاجرت D1 و استقرار API متناظر روی Worker، ورود و عملیات زنده پنل نباید عملیاتی تلقی شوند.
+
+## موارد باقی‌مانده پیش از بهره‌برداری کامل
+
+- اجرای مهاجرت‌ها و تست یکپارچه API روی محیط staging.
+- تکمیل کاتالوگ پلن‌های اشتراک.
+- ثبت و احراز هویت دستگاه‌های اندروید و اعمال واقعی سهمیه اتصال.
+- آزمون امنیتی و مرورگر موبایل.
+- انتشار و تست APK نسخه ۲.۴.۶؛ تا آن زمان حداقل نسخه مجاز ۲.۴.۵ باقی می‌ماند.
+- اتصال ربات پس از تکمیل اپلیکیشن.
