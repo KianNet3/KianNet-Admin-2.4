@@ -60,11 +60,10 @@ async function loadLiveData() {
   body.innerHTML=(orderData.purchases||[]).map(p=>{const state=p.status==="paid"?"تأییدشده":p.status==="pending"?"در انتظار":p.status==="rejected"?"ردشده":"لغوشده";const cls=p.status==="paid"?"":p.status==="rejected"?"off":"warn";return "<tr><td>"+esc(p.id)+"</td><td class='id'>"+esc(p.device_id||p.telegram_id)+"</td><td>"+Number(p.minutes_per_day||0)+" دقیقه</td><td>"+Number(p.duration_days||0)+" روز</td><td>"+Number(p.price_toman||0).toLocaleString("fa-IR")+" تومان</td><td><span class='status "+cls+"'>"+state+"</span></td><td>"+(p.status==="pending"?"<button class='mini' data-approve='"+esc(p.id)+"'>تأیید</button> <button class='mini' data-reject='"+esc(p.id)+"'>رد</button>":"—")+"</td></tr>"}).join("")||"<tr><td colspan='7'>سفارشی ثبت نشده است.</td></tr>";
   const free=Number(settingsData.settings.default_free_daily_minutes??70);
   $("#freeMinutes").value=free;
-  const cards=document.querySelectorAll("#dashboard .grid .card .metric");
-  if(cards[0])cards[0].textContent=(userData.users||[]).length.toLocaleString("fa-IR");
-  if(cards[1])cards[1].textContent=(userData.users||[]).filter(u=>u.status==="active").length.toLocaleString("fa-IR");
-  if(cards[2])cards[2].textContent=(orderData.purchases||[]).filter(p=>p.status==="paid").reduce((sum,p)=>sum+Number(p.price_toman||0),0).toLocaleString("fa-IR");
-  if(cards[3])cards[3].textContent=free+" دقیقه";
+  $("#statUsers").textContent=(userData.users||[]).length.toLocaleString("fa-IR");
+  $("#statActive").textContent=(userData.users||[]).filter(u=>u.status==="active").length.toLocaleString("fa-IR");
+  $("#statSales").textContent=(orderData.purchases||[]).filter(p=>p.status==="paid").reduce((sum,p)=>sum+Number(p.price_toman||0),0).toLocaleString("fa-IR");
+  $("#statFree").textContent=free+" دقیقه";
   $("#latestVersion").value=settingsData.settings.latest_app_version||"2.4.6";
   $("#minimumVersion").value=settingsData.settings.minimum_supported_app_version||"2.4.5";
   $("#updateMessage").value=settingsData.settings.app_update_message||"";
