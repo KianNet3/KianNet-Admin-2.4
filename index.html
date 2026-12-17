@@ -63,7 +63,7 @@
 const titles={dashboard:"داشبورد مدیریت",users:"کاربران و دستگاه‌ها",plans:"اشتراک‌ها و زمان",orders:"خریدها و پرداخت‌ها",ads:"مدیریت تبلیغات",controls:"کنترل و تعمیرات"};
 let users=[];
 const $=s=>document.querySelector(s);
-function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}const API_BASE="https://kiannet-api-staging.kian-shirvani-88.workers.dev";
+function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}const API_BASE="https://kiannet-api-246.kian-shirvani-88.workers.dev";
 let adminToken=null;
 async function api(path,options={}) {
   const response=await fetch(API_BASE+path,{...options,headers:{"content-type":"application/json","authorization":"Bearer "+adminToken,...(options.headers||{})}});
